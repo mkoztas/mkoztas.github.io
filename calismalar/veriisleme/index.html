@@ -1,0 +1,1186 @@
+
+<!doctype html>
+<html lang="tr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="İklim Değişikliği, Hidro-Meteoroloji ve Su Kaynakları Analiz Portalı">
+      
+      
+        <meta name="author" content="Mustafa Kerem Öztaş">
+      
+      
+        <link rel="canonical" href="https://mkoztas.github.io/calismalar/veriisleme/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Veriisleme - Mustafa Kerem Öztaş | Portfolyo</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#verilerin-hazrlanmas-kalite-kontrolu-qaqc-homojenlik-ve-trend-analizi" class="md-skip">
+          Ana içeriğe geç
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Başlık">
+    <a href="../.." title="Mustafa Kerem Öztaş | Portfolyo" class="md-header__button md-logo" aria-label="Mustafa Kerem Öztaş | Portfolyo" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mustafa Kerem Öztaş | Portfolyo
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Veriisleme
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Karanlık Mod"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Karanlık Mod" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="blue"  aria-label="Aydınlık Mod"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Aydınlık Mod" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Ara" placeholder="Ara" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Ara">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Temizle" aria-label="Temizle" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Arama başlatılıyor
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Sekmeler" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Ana Sayfa
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Çalışmalar
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../verianalizi/" class="md-tabs__link">
+          
+  
+  
+  Veri Analizi ve Kodlar
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../indirmeler/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  İndirilebilir Materyaller
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigasyon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Mustafa Kerem Öztaş | Portfolyo" class="md-nav__button md-logo" aria-label="Mustafa Kerem Öztaş | Portfolyo" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Mustafa Kerem Öztaş | Portfolyo
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ana Sayfa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Çalışmalar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Çalışmalar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genel Bakış
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Veri İşleme
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metodoveri.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Yöntem ve Türetilmiş Veri
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../literatur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Literatür Listesi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Veri Analizi ve Kodlar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Veri Analizi ve Kodlar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../verianalizi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genel Bakış
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../kodlar/trend-analizi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trend ve Kırılma Analizi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../kodlar/pre-whitening.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pre-Whitening (TFPW)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../kodlar/trend_analysis.ipynb" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google Colab Analiz Alanı
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../kodlar/trend_analysis_matlab.m" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mathworks Matlab Analiz Alanı
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../indirmeler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    İndirilebilir Materyaller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-veri-yaps-ve-girdi-dosyalarnn-tanmlanmas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Veri Yapısı ve Girdi Dosyalarının Tanımlanması
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-uluslararas-qaqc-ve-istatistiksel-is-aks-kriterleri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Uluslararası QA/QC ve İstatistiksel İş Akışı Kriterleri
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-otomatik-calsan-uctan-uca-python-is-aks-verihazirlikpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Otomatik Çalışan Uçtan Uca Python İş Akışı (verihazirlik.py)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive"></p>
+<h1 id="verilerin-hazrlanmas-kalite-kontrolu-qaqc-homojenlik-ve-trend-analizi">Verilerin Hazırlanması, Kalite Kontrolü (QA/QC), Homojenlik ve Trend Analizi</h1>
+<p><a href="https://colab.research.google.com/github/mkoztas/mkoztas.github.io/blob/main/docs/notebooks/pamukkaleyl.ipynb" target="_blank" rel="noopener">
+  <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/>
+</a>  </p>
+<p>Bu bölümde, Meteoroloji Genel Müdürlüğü'nden (MGM) temin edilen ham gözlem verilerinin iklim değişikliği trend analizlerine hazır hale getirilmesi ve istatistiksel olarak değerlendirilmesi için uygulanan <strong>QA/QC <span class="arithmatex">\(\rightarrow\)</span> Homojenlik <span class="arithmatex">\(\rightarrow\)</span> Otokorelasyon &amp; TFPW <span class="arithmatex">\(\rightarrow\)</span> Mann-Kendall &amp; Sen's Slope</strong> veri işleme akışı yer almaktadır.</p>
+<hr />
+<h2 id="1-veri-yaps-ve-girdi-dosyalarnn-tanmlanmas">1. Veri Yapısı ve Girdi Dosyalarının Tanımlanması</h2>
+<p>Analiz hattında iki farklı zaman ölçeğinde ve formatta ham veri seti kullanılmaktadır. Google Colab çalışma ortamı açıldığında ilgili dizindeki veya GitHub veri havuzundaki dosyalar otomatik olarak algılanır:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Veri Seti Türü</th>
+<th style="text-align: center;">Dosya Formatı</th>
+<th style="text-align: left;">Gerekli Dosya İçeriği ve Sütun Yapısı</th>
+<th style="text-align: left;">Kullanım Amacı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Standart Süreli Maksimum Yağışlar</strong></td>
+<td style="text-align: center;"><code>.xlsx</code> veya <code>.csv</code></td>
+<td style="text-align: left;">MGM <code>TABLO</code> sayfası formatı. İlk sütunda <strong>Gözlem Yılı</strong>, devam eden 14 sütunda <strong>5, 10, 15, 30 dk</strong> ve <strong>1, 2, 3, 4, 5, 6, 8, 12, 18, 24 saatlik</strong> maksimum yağış değerleri (<span class="arithmatex">\(\text{mm}\)</span>).</td>
+<td style="text-align: left;">Kısa ve orta süreli ekstrem yağış şiddeti (IDF) ve konvektif yağış trendlerinin analizi.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Günlük Sıcaklık ve Toplam Yağış Zaman Serileri</strong></td>
+<td style="text-align: center;"><code>.txt</code></td>
+<td style="text-align: left;">MGM boru ayraçlı (<code>\|</code>) metin dosyası (UTF-8 veya cp1254). Sütunlar: <code>Istasyon_No \| Istasyon_Adi \| YIL \| AY \| GUN \| DEGER</code> (<span class="arithmatex">\(T_{\text{ort}}, T_{\max}, T_{\min}\)</span> [<span class="arithmatex">\(^\circ\text{C}\)</span>] veya Toplam Yağış [<span class="arithmatex">\(\text{mm}\)</span>]).</td>
+<td style="text-align: left;">Yıllık toplam yağış, günlük maksimum yağış (<span class="arithmatex">\(Rx1day\)</span>), yıllık ortalama/maksimum sıcaklık ve mevsimsel serilerin türetilmesi.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>İstasyon Üstveri (Metadata) Dosyası</strong></td>
+<td style="text-align: center;"><code>.txt</code> veya <code>.csv</code></td>
+<td style="text-align: left;">İstasyon No - İstasyon Adı - İl - İlçe - Enlem - Boylam - Rakım bilgilerini içeren referans tablosu.</td>
+<td style="text-align: left;">Mekânsal haritalama (QGIS/Matplotlib) ve istasyon tarihçesi (yer/cihaz değişikliği) kontrolü.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Önemli Metodolojik Not:</strong> İklim değişikliği trend analizlerinde yağış ve sıcaklık zaman serileri istatistiksel olarak birbirinden <strong>bağımsız (tek değişkenli)</strong> şekilde analiz edilir. Tamamlanmamış güncel yıl kayıtları (ör. 2026 yılı kısmi ayları) yıllık ortalama ve ekstrem hesaplarında yapay sapma oluşturmaması için otomatik olarak dışlanır (<code>YIL &lt;= 2025</code>).</p>
+</blockquote>
+<hr />
+<h2 id="2-uluslararas-qaqc-ve-istatistiksel-is-aks-kriterleri">2. Uluslararası QA/QC ve İstatistiksel İş Akışı Kriterleri</h2>
+<p>Ham meteorolojik veriler trend testlerine sokulmadan önce aşağıdaki 5 aşamalı bilimsel denetimden geçirilir:</p>
+<ol>
+<li><strong>Minimum Gözlem Süresi (<span class="arithmatex">\(N \ge 30\)</span> Yıl):</strong> Dünya Meteoroloji Örgütü (<strong>WMO-No. 1203</strong>, <em>Guidelines on the Calculation of Climate Normals</em>) uyarınca atmosferik doğal salınımların uzun dönemli iklim trendiyle karışmaması için en az 30 yıllık veri şarttır.</li>
+<li><strong>Eksik Veri Toleransı (<span class="arithmatex">\(&lt;\%10\)</span> Kuralı):</strong> <strong>WMO-No. 100</strong> (<em>Guide to Climatological Practices</em>) ve <strong>Klein Tank vd. (2002)</strong> standartlarına göre:</li>
+<li>Günlük sıcaklık serilerinde bir ayda <strong>5 günden fazla</strong> eksik veri varsa o ay geçersiz (<code>NaN</code>) sayılır; bir yılda geçerli gün sayısı <strong>330 günün altındaysa</strong> o yıl hesaplamaya dahil edilmez.</li>
+<li>Yağış serilerinde negatif değer (<span class="arithmatex">\(P &lt; 0\)</span>) ve süre monotonluğu (<span class="arithmatex">\(P_{5\text{dk}} \le P_{10\text{dk}} \le \dots \le P_{24\text{sa}}\)</span>) kontrol edilir.</li>
+<li><strong>4'lü Homojenlik Değerlendirmesi (Wijngaard vd., 2003) ve Pettitt Bazlı Uygulama:</strong></li>
+<li>Her seri için <strong>Pettitt</strong>, <strong>SNHT</strong>, <strong>Buishand Range</strong> ve <strong>Von Neumann Oranı</strong> testleri (<span class="arithmatex">\(\alpha = 0.01\)</span>) birlikte çalıştırılarak serinin genel sınıfı (<code>Useful</code>: 0–1 kırılma, <code>Doubtful</code>: 2 kırılma, <code>Suspect</code>: 3–4 kırılma) raporlanır.</li>
+<li>Sıcaklık serilerinde doğal ısınma eğiliminin yapay kırılma olarak algılanmaması için Sen's Slope eğimi geçici olarak çıkarılır ve testler kalıntılar (<em>residuals</em>) üzerinde uygulanır.</li>
+<li>Uygulama adımında parametrik olmayan <strong>Pettitt testi</strong> (<span class="arithmatex">\(p &lt; 0.01\)</span>) anlamlı kırılma verirse, kırılma öncesi dönem ortalaması kırılma sonrası modern dönem ortalamasına (yağışta oransal <span class="arithmatex">\(k\)</span>, sıcaklıkta fark <span class="arithmatex">\(\Delta T\)</span> ile) eşitlenir.</li>
+<li><strong>Lag-1 Otokorelasyon (<span class="arithmatex">\(r_1\)</span>) ve Koşullu TFPW (Yue vd., 2002):</strong></li>
+<li>
+<ol>
+<li>dereceden otokorelasyon katsayısı (<span class="arithmatex">\(r_1\)</span>), <span class="arithmatex">\(\%95\)</span> güven aralığı <span class="arithmatex">\(\left[\frac{-1 - 1.96\sqrt{n-2}}{n-1},\; \frac{-1 + 1.96\sqrt{n-2}}{n-1}\right]\)</span> ile karşılaştırılır. Güven aralığı dışında anlamlı otokorelasyon varsa <strong>Trend-Free Pre-Whitening (TFPW)</strong> uygulanır; yoksa orijinal seri korunur.</li>
+</ol>
+</li>
+<li><strong>Mann-Kendall (<span class="arithmatex">\(Z, p\)</span>) ve Sen's Slope (<span class="arithmatex">\(\beta\)</span>):</strong></li>
+<li>Nihai seri üzerinde çift yönlü Mann-Kendall trend anlamlılığı (<span class="arithmatex">\(\alpha = 0.05\)</span>) ve birim zamandaki değişim hızı (<span class="arithmatex">\(\text{mm/yıl}\)</span> veya <span class="arithmatex">\(^\circ\text{C/yıl}\)</span>) hesaplanır.</li>
+</ol>
+<hr />
+<h2 id="3-otomatik-calsan-uctan-uca-python-is-aks-verihazirlikpy">3. Otomatik Çalışan Uçtan Uca Python İş Akışı (<code>verihazirlik.py</code>)</h2>
+<p>Aşağıdaki kod, kullanıcıyı dosya yükleme diyalog kutularıyla uğraştırmadan çalışma dizinindeki (veya doğrudan GitHub deposundaki) <code>.txt</code> ve <code>.xlsx</code> dosyalarını otomatik algılar; <strong>QA/QC <span class="arithmatex">\(\rightarrow\)</span> 4'lü Homojenlik Raporu + Pettitt Homojenleştirme <span class="arithmatex">\(\rightarrow\)</span> Lag-1 Otokorelasyon <span class="arithmatex">\(\rightarrow\)</span> TFPW <span class="arithmatex">\(\rightarrow\)</span> Mann-Kendall &amp; Sen's Slope</strong> adımlarını tüm ara hesaplamalarıyla birlikte konsola yazdırır.</p>
+<p>```python
+import os
+import glob
+import urllib.request
+import numpy as np
+import pandas as pd
+from scipy import stats</p>
+<h1 id="_1">==============================================================================</h1>
+<h1 id="1-istatistiksel-testler-4lu-wijngaard-pettitt-uygulama-tfpw-mk">1. İSTATİSTİKSEL TESTLER (4'LÜ WIJNGAARD + PETTITT UYGULAMA + TFPW + MK)</h1>
+<h1 id="_2">==============================================================================</h1>
+<p>def sens_slope(t, x):
+    """Sen's Egimi: Tum ikili noktalar arasindaki egimlerin medyani."""
+    egimler = [
+        (x[j] - x[i]) / (t[j] - t[i])
+        for i in range(len(x))
+        for j in range(i + 1, len(x))
+        if t[j] != t[i]
+    ]
+    return float(np.median(egimler))</p>
+<p>def pettitt_testi(yillar, x, alpha=0.01):
+    """1. Test: Parametrik olmayan Pettitt homojenlik testi."""
+    n = len(x)
+    r = stats.rankdata(x)
+    k = np.arange(1, n)
+    u = 2 * np.cumsum(r[:-1]) - k * (n + 1)
+    idx = int(np.argmax(np.abs(u)))
+    K = float(np.abs(u[idx]))
+    p = min(2.0 * np.exp((-6.0 * (K ** 2)) / (n ** 3 + n ** 2)), 1.0)
+    return (p &lt; alpha), round(K, 2), round(float(p), 4), int(yillar[idx])</p>
+<p>def snht_testi(yillar, x, alpha=0.01, n_sim=2000, seed=42):
+    """2. Test: Standart Normal Homojenlik Testi (SNHT - Uclara duyarli)."""
+    n = len(x)
+    z = (x - np.mean(x)) / np.std(x, ddof=1)
+    k = np.arange(1, n)
+    csum = np.cumsum(z[:-1])
+    z1 = csum / k
+    z2 = (np.sum(z) - csum) / (n - k)
+    t_vals = k * (z1 ** 2) + (n - k) * (z2 ** 2)
+    T_obs, idx = float(np.max(t_vals)), int(np.argmax(t_vals))</p>
+<div class="highlight"><pre><span></span><code>rng = np.random.default_rng(seed)
+sim_data = rng.standard_normal((n_sim, n))
+sim_data = (sim_data - sim_data.mean(axis=1, keepdims=True)) / sim_data.std(axis=1, ddof=1, keepdims=True)
+csum_sim = np.cumsum(sim_data[:, :-1], axis=1)
+z1_sim = csum_sim / k
+z2_sim = (np.sum(sim_data, axis=1, keepdims=True) - csum_sim) / (n - k)
+T_sim = np.max(k * (z1_sim ** 2) + (n - k) * (z2_sim ** 2), axis=1)
+p = float(np.mean(T_sim &gt;= T_obs))
+return (p &lt; alpha), round(T_obs, 2), round(p, 4), int(yillar[idx])
+</code></pre></div>
+<p>def buishand_testi(yillar, x, alpha=0.01, n_sim=2000, seed=42):
+    """3. Test: Buishand Araligi (Range) Testi (Ortaya duyarli)."""
+    n = len(x)
+    s_std = np.std(x, ddof=1)
+    sk = np.cumsum(x - np.mean(x))
+    R_obs = float((np.max(sk) - np.min(sk)) / s_std)
+    idx = int(np.argmax(np.abs(sk[:-1])))</p>
+<div class="highlight"><pre><span></span><code>rng = np.random.default_rng(seed)
+sim_data = rng.standard_normal((n_sim, n))
+sk_sim = np.cumsum(sim_data - sim_data.mean(axis=1, keepdims=True), axis=1)
+R_sim = (np.max(sk_sim, axis=1) - np.min(sk_sim, axis=1)) / sim_data.std(axis=1, ddof=1)
+p = float(np.mean(R_sim &gt;= R_obs))
+return (p &lt; alpha), round(R_obs, 2), round(p, 4), int(yillar[idx])
+</code></pre></div>
+<p>def von_neumann_testi(x, alpha=0.01):
+    """4. Test: Von Neumann Orani Testi (Genel ardisik tutarlilik)."""
+    n = len(x)
+    num = np.sum(np.diff(x) ** 2)
+    den = np.sum((x - np.mean(x)) ** 2)
+    N_stat = float(num / den)
+    z_vn = (N_stat - 2.0) / np.sqrt(4.0 * (n - 2.0) / ((n + 1.0) * (n - 1.0)))
+    p = float(stats.norm.cdf(z_vn))
+    return (p &lt; alpha), round(N_stat, 3), round(p, 4)</p>
+<p>def dortlu_homojenlik_degerlendir(yillar, x, alpha=0.01):
+    """Wijngaard vd. (2003) 4'lu test matrisini calistirip tum sonuclari raporlar."""
+    pet_kir, pet_k, pet_p, pet_yil = pettitt_testi(yillar, x, alpha)
+    snh_kir, snh_t, snh_p, snh_yil = snht_testi(yillar, x, alpha)
+    bui_kir, bui_r, bui_p, bui_yil = buishand_testi(yillar, x, alpha)
+    von_kir, von_n, von_p = von_neumann_testi(x, alpha)</p>
+<div class="highlight"><pre><span></span><code>kirilma_sayisi = sum([pet_kir, snh_kir, bui_kir, von_kir])
+if kirilma_sayisi &lt;= 1:
+    sinif = "Useful (Kullanilabilir)"
+elif kirilma_sayisi == 2:
+    sinif = "Doubtful (Supheli)"
+else:
+    sinif = "Suspect (Kuskulu)"
+
+return {
+    "pet_kir": pet_kir, "pet_k": pet_k, "pet_p": pet_p, "pet_yil": pet_yil,
+    "snh_kir": snh_kir, "snh_t": snh_t, "snh_p": snh_p, "snh_yil": snh_yil,
+    "bui_kir": bui_kir, "bui_r": bui_r, "bui_p": bui_p, "bui_yil": bui_yil,
+    "von_kir": von_kir, "von_n": von_n, "von_p": von_p,
+    "kirilma_sayisi": kirilma_sayisi,
+    "sinif": sinif
+}
+</code></pre></div>
+<p>def tek_istasyon_homojenlestir(yillar, x, kirilma_yili, tip="yagis"):
+    """Pettitt kirilmasi varsa kirilma oncesini kirilma sonrasina esitler."""
+    once = yillar &lt;= kirilma_yili
+    sonra = yillar &gt; kirilma_yili
+    n_once, n_sonra = int(np.sum(once)), int(np.sum(sonra))</p>
+<div class="highlight"><pre><span></span><code>if n_once &lt; 3 or n_sonra &lt; 3:
+    return x, None, "Kirilma oncesi/sonrasi yetersiz yil (&lt; 3), duzeltme uygulanmadi."
+
+ort_once, ort_sonra = float(np.mean(x[once])), float(np.mean(x[sonra]))
+
+if tip == "yagis":
+    k_katsayi = ort_sonra / ort_once
+    x_yeni = np.where(once, x * k_katsayi, x)
+    formul_metni = f"Oransal Esitleme: k = Ort_Sonra ({ort_sonra:.2f}) / Ort_Once ({ort_once:.2f}) = {k_katsayi:.4f}"
+    kisa_faktor = f"k={k_katsayi:.4f}"
+else:
+    dt_fark = ort_sonra - ort_once
+    x_yeni = np.where(once, x + dt_fark, x)
+    formul_metni = f"Fark Esitleme: dT = Ort_Sonra ({ort_sonra:.2f}) - Ort_Once ({ort_once:.2f}) = {dt_fark:+.3f} °C"
+    kisa_faktor = f"dT={dt_fark:+.3f}"
+
+detay = {
+    "Once_Yil_Sayisi": n_once, "Sonra_Yil_Sayisi": n_sonra,
+    "Once_Ortalama": round(ort_once, 3), "Sonra_Ortalama": round(ort_sonra, 3),
+    "Kisa_Faktor": kisa_faktor
+}
+return x_yeni, detay, formul_metni
+</code></pre></div>
+<p>def lag1_otokorelasyon(x):
+    """1. dereceden otokorelasyon katsayisi (r1) ve %95 guven sinirlari."""
+    n = len(x)
+    xm = np.mean(x)
+    payda = np.sum((x - xm) ** 2)
+    r1 = float(np.sum((x[:-1] - xm) * (x[1:] - xm)) / payda) if payda != 0 else 0.0
+    sinir = 1.96 * np.sqrt(n - 2) / (n - 1)
+    alt, ust = (-1.0 / (n - 1)) - sinir, (-1.0 / (n - 1)) + sinir
+    return round(r1, 4), round(float(alt), 4), round(float(ust), 4), (r1 &lt; alt or r1 &gt; ust)</p>
+<p>def mann_kendall_hesapla(x):
+    """Klasik Mann-Kendall S istatistigi, bag duzeltmeli Z skoru ve cift yonlu p-degeri."""
+    n = len(x)
+    s = sum(int(np.sum(np.sign(x[k + 1:] - x[k]))) for k in range(n - 1))
+    _, counts = np.unique(x, return_counts=True)
+    ties = counts[counts &gt; 1]
+    var_s = (n * (n - 1) * (2 * n + 5) - np.sum(ties * (ties - 1) * (2 * ties + 5))) / 18.0
+    z = (s - 1.0) / np.sqrt(var_s) if s &gt; 0 else ((s + 1.0) / np.sqrt(var_s) if s &lt; 0 else 0.0)
+    p = float(2.0 * (1.0 - stats.norm.cdf(abs(z))))
+    return s, round(float(z), 4), round(p, 4)</p>
+<p>def seriyi_adim_adim_incele(seri_adi, yillar, x, tip="yagis", trend_arindir_hom=False):
+    """4'lu homojenlik testini raporlar, Pettitt bazli uygulama ile TFPW-MK calistirir."""
+    print("\n" + "-" * 78)
+    print(f"SERİ İNCELEMESİ: {seri_adi}")
+    print("-" * 78)</p>
+<div class="highlight"><pre><span></span><code>mask = ~np.isnan(x)
+y, v = np.asarray(yillar)[mask], np.asarray(x, dtype=float)[mask]
+
+print(f"[Asama 1 - QA/QC Veri Kontrolu] Periyot: {int(y.min())}-{int(y.max())} | Gecerli Yil (N): {len(y)}")
+if len(y) &lt; 30:
+    print("  -&gt; KARAR: RED (WMO-No. 100 standardina gore N &gt;= 30 sarti saglanamadi).")
+    return None
+
+if trend_arindir_hom:
+    b_tr = sens_slope(y, v)
+    v_test = v - b_tr * (y - y[0])
+    print(f"[Asama 2 - 4'lu Homojenlik (Wijngaard vd., 2003)] Isinma egimi ({b_tr:+.4f} °C/yil) cikarilarak kalintilar test edildi:")
+else:
+    v_test = v
+    print("[Asama 2 - 4'lu Homojenlik (Wijngaard vd., 2003)] Ham seri uzerinde testler calistirildi (alpha = 0.01):")
+
+h = dortlu_homojenlik_degerlendir(y, v_test, alpha=0.01)
+print(f"  1) Pettitt Testi     : K={h['pet_k']} | p={h['pet_p']} | Yil={h['pet_yil']} -&gt; {'KIRILMA VAR' if h['pet_kir'] else 'Homojen'}")
+print(f"  2) SNHT Testi        : T={h['snh_t']} | p={h['snh_p']} | Yil={h['snh_yil']} -&gt; {'KIRILMA VAR' if h['snh_kir'] else 'Homojen'}")
+print(f"  3) Buishand Range    : R={h['bui_r']} | p={h['bui_p']} | Yil={h['bui_yil']} -&gt; {'KIRILMA VAR' if h['bui_kir'] else 'Homojen'}")
+print(f"  4) Von Neumann Orani : N={h['von_n']} | p={h['von_p']} -&gt; {'KIRILMA VAR' if h['von_kir'] else 'Homojen'}")
+print(f"  -&gt; Wijngaard Sinifi  : {h['kirilma_sayisi']}/4 kirilma -&gt; {h['sinif']}")
+
+print("[Asama 3 - Uygulama Karari (Pettitt Bazli)]")
+if h["pet_kir"]:
+    k_yil = h["pet_yil"]
+    v_duz, detay, formul_aciklama = tek_istasyon_homojenlestir(y, v, k_yil, tip=tip)
+    if detay is not None:
+        print(f"  -&gt; Pettitt p ({h['pet_p']}) &lt; 0.01: {k_yil} yili icin duzeltme uygulandi -&gt; {formul_aciklama}")
+        v = v_duz
+        uygulama_notu = f"Pettitt Kirilma ({k_yil}) -&gt; {detay['Kisa_Faktor']}"
+    else:
+        uygulama_notu = formul_aciklama
+else:
+    print(f"  -&gt; Pettitt p ({h['pet_p']}) &gt;= 0.01: Seri homojen kabul edildi, duzeltme yapilmadi.")
+    uygulama_notu = f"Pettitt Homojen (p={h['pet_p']})"
+
+r1, alt_s, ust_s, otokor_var = lag1_otokorelasyon(v)
+print(f"[Asama 4 - Lag-1 Otokorelasyon &amp; TFPW] r1 = {r1} | %95 Guven Araligi: [{alt_s}, {ust_s}]")
+
+t_float = np.asarray(y, dtype=float)
+if otokor_var:
+    beta0 = sens_slope(t_float, v)
+    y_detrend = v - beta0 * t_float
+    r1_d, _, _, _ = lag1_otokorelasyon(y_detrend)
+    v_final = (y_detrend[1:] - r1_d * y_detrend[:-1]) + beta0 * t_float[1:]
+    t_final = t_float[1:]
+    mk_yontem = "TFPW + MK"
+    print(f"  -&gt; Anlamli otokorelasyon VAR: TFPW uygulandi (beta0={beta0:.4f}, r1*={r1_d}).")
+else:
+    v_final, t_final, mk_yontem = v, t_float, "Klasik MK"
+    print("  -&gt; Anlamli otokorelasyon YOK: Klasik MK uygulandi.")
+
+s_ist, z_skor, p_mk = mann_kendall_hesapla(v_final)
+beta_son = round(sens_slope(t_final, v_final), 4)
+birim = "mm/yil" if tip == "yagis" else "°C/yil"
+sonuc_karar = ("Artan Trend (Anlamli)" if z_skor &gt; 0 else "Azalan Trend (Anlamli)") if p_mk &lt; 0.05 else "Trend Yok"
+print(f"[Asama 5 - Mann-Kendall &amp; Sen's Slope] Z = {z_skor} | p = {p_mk} | Egim = {beta_son:+.4f} {birim} -&gt; {sonuc_karar}")
+
+return {
+    "Seri": seri_adi, "N_Yil": len(y), "Pettitt_p": h["pet_p"],
+    "SNHT_p": h["snh_p"], "Buishand_p": h["bui_p"], "VonNeumann_p": h["von_p"],
+    "Wijngaard_Sinif": f"{h['kirilma_sayisi']}/4 - {h['sinif']}",
+    "Uygulama (Pettitt)": uygulama_notu, "Lag1_r1": r1,
+    "MK_Yontem": mk_yontem, "MK_Z": z_skor, "MK_p": p_mk,
+    "Sens_Slope": beta_son, "Sonuc": sonuc_karar
+}
+</code></pre></div>
+<h1 id="_3">==============================================================================</h1>
+<h1 id="2-otomatik-dosya-algilama-ve-calistirma-diyalog-kutusu-gerektirmez">2. OTOMATİK DOSYA ALGILAMA VE ÇALIŞTIRMA (DİYALOG KUTUSU GEREKTİRMEZ)</h1>
+<h1 id="_4">==============================================================================</h1>
+<p>def veri_dosyalarini_bul():
+    """Calisma dizinindeki .txt ve .xlsx/.csv dosyalarini otomatik toplar."""
+    txt_listesi = sorted(glob.glob("<strong>/*.txt", recursive=True))
+    # README veya Beni_Oku dosyalarini haric tut
+    txt_listesi = [f for f in txt_listesi if "beni_oku" not in f.lower() and "readme" not in f.lower()]
+    std_listesi = sorted(glob.glob("</strong>/<em>.xlsx", recursive=True) + glob.glob("**/</em>.csv", recursive=True))
+    return txt_listesi, std_listesi</p>
+<p>def main():
+    txt_dosyalar, std_dosyalar = veri_dosyalarini_bul()
+    sonuclar = []</p>
+<div class="highlight"><pre><span></span><code>for txt_yol in txt_dosyalar:
+    try:
+        df_t = pd.read_
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Başa dön
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "content.tabs.link", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopyaland\u0131", "clipboard.copy": "Kopyala", "search.result.more.one": "Bu sayfada 1 tane daha", "search.result.more.other": "Bu sayfada # tane daha", "search.result.none": "E\u015fle\u015fen dok\u00fcman bulunamad\u0131", "search.result.one": "1 dok\u00fcman bulundu", "search.result.other": "# dok\u00fcman bulundu", "search.result.placeholder": "Aramaya ba\u015flamak i\u00e7in yaz\u0131n", "search.result.term.missing": "Eksik", "select.version": "Versiyon se\u00e7"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
