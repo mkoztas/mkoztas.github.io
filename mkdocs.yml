@@ -53,7 +53,7 @@ nav:
   - Ana Sayfa: index.md
   - Çalışmalar:
       - Genel Bakış: calismalar.md
-      - Veri Hazırlığı: calismalar/verihazirlik/
+      - Veri Hazırlığı: calismalar/pamukkaleyl.md
       - Yöntem ve Türetilmiş Veri: metodoveri.md
       - Literatür Listesi: literatur.md
   - Veri Analizi ve Kodlar:
