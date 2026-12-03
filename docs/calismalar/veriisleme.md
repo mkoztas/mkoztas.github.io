@@ -1,14 +1,3 @@
----
-search:
-  exclude: true
-meta:
-- name: robots
-    content: noindex, nofollow, noarchive, noimageindex
-- name: googlebot
-    content: noindex, nofollow, noarchive
-- name: bingbot
-    content: noindex, nofollow, noarchive
----
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="googlebot" content="noindex, nofollow, noarchive">
 
