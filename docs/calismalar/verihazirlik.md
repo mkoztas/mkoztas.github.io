@@ -13,7 +13,7 @@ meta:
 <meta name="googlebot" content="noindex, nofollow, noarchive">
 
 # Verilerin Hazırlanması ve Kalite Kontrolü (QA/QC)  
-<a href="https://colab.research.google.com/github/mkoztas/mkoztas.github.io/blob/main/docs/notebooks/verihazirlik.ipynb" target="_blank" rel="noopener">
+<a href="https://colab.research.google.com/github/mkoztas/mkoztas.github.io/blob/main/docs/notebooks/pamukkaleyl.md" target="_blank" rel="noopener">
   <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/>
 </a>  
    
