@@ -10,28 +10,17 @@ try:
 except ImportError:
     COLAB_ORTAMI = False
 
+# Konsol renk kodlari (Google Colab ve standart terminallerde calisir)
+KIRMIZI = "\033[91m"
+SARI = "\033[93m"
+YESIL = "\033[92m"
+KALIN = "\033[1m"
+SIFIRLA = "\033[0m"
 
-# ==============================================================================
-# 0. KOD İÇİNDE HAZIR MİNİ TEST VERİ SETLERİ (ELLE DOĞRULAMA İÇİN, N = 6)
-# ==============================================================================
-HAZIR_MINI_SETLER = {
-    "set1_standart_sureli_max_yagis": {
-        "yillar": np.array([2020, 2021, 2022, 2023, 2024, 2025]),
-        "degerler": np.array([2.0, 2.0, 2.0, 6.0, 7.0, 5.0]),
-        "tip": "yagis",
-        "alt_sinir": 0.0,
-        "ust_sinir": 500.0,
-        "aciklama": "t=3 (2022) sonrasi ani sicrama (2 -> 6 mm) iceren oransal homojenizasyon ornegi"
-    },
-    "set2_gunluk_veri_maksimum_sicakliklar": {
-        "yillar": np.array([2020, 2021, 2022, 2023, 2024, 2025]),
-        "degerler": np.array([-5.0, -4.0, -1.0, 1.0, 4.0, 5.0]),
-        "tip": "sicaklik",
-        "alt_sinir": -45.0,
-        "ust_sinir": 55.0,
-        "aciklama": "Ortalamasi 0.0 olan, yuksek r1 (0.5595) iceren TFPW-MK dogrulama ornegi"
-    }
-}
+
+def kirmizi_uyari(metin):
+    """Standart disi durumlari (RED vb.) kirmizi renkle vurgular."""
+    print(f"{KIRMIZI}{KALIN}{metin}{SIFIRLA}")
 
 
 # ==============================================================================
@@ -57,9 +46,9 @@ def dosya_sec_dialog(asama_basligi, aciklama, izinli_uzantilar):
             return None, None
         dosya_adi = list(yuklenen.keys())[0]
         if not any(dosya_adi.lower().endswith(ext) for ext in izinli_uzantilar):
-            print(f"[HATA] Beklenen uzanti '{uzanti_str}', ancak '{dosya_adi}' yuklendi. Atlandi.")
+            kirmizi_uyari(f"[HATA] Beklenen uzanti '{uzanti_str}', ancak '{dosya_adi}' yuklendi. Atlandi.")
             return None, None
-        print(f"[OK] Dosya basariyla alindi: {dosya_adi}")
+        print(f"{YESIL}[OK] Dosya basariyla alindi: {dosya_adi}{SIFIRLA}")
         return dosya_adi, io.BytesIO(yuklenen[dosya_adi])
     else:
         try:
@@ -74,7 +63,7 @@ def dosya_sec_dialog(asama_basligi, aciklama, izinli_uzantilar):
             if not yol:
                 print("-> Dosya secilmedi, bu asama atlandi.")
                 return None, None
-            print(f"[OK] Dosya secildi: {os.path.basename(yol)}")
+            print(f"{YESIL}[OK] Dosya secildi: {os.path.basename(yol)}{SIFIRLA}")
             return os.path.basename(yol), yol
         except Exception:
             yol = input(f"Dosya yolunu girin ({uzanti_str}) [Atlamak icin Enter]: ").strip()
@@ -112,7 +101,10 @@ def pettitt_testi(yillar, x, alpha=0.01):
 def snht_testi(yillar, x, alpha=0.01, n_sim=2000, seed=42):
     """2. Test: Standart Normal Homojenlik Testi (SNHT - Uclara duyarli)."""
     n = len(x)
-    z = (x - np.mean(x)) / np.std(x, ddof=1)
+    std_val = np.std(x, ddof=1)
+    if std_val == 0:
+        return False, 0.0, 1.0, int(yillar[0])
+    z = (x - np.mean(x)) / std_val
     k = np.arange(1, n)
     csum = np.cumsum(z[:-1])
     z1 = csum / k
@@ -135,6 +127,8 @@ def buishand_testi(yillar, x, alpha=0.01, n_sim=2000, seed=42):
     """3. Test: Buishand Araligi (Range) Testi (Ortaya duyarli)."""
     n = len(x)
     s_std = np.std(x, ddof=1)
+    if s_std == 0:
+        return False, 0.0, 1.0, int(yillar[0])
     sk = np.cumsum(x - np.mean(x))
     R_obs = float((np.max(sk) - np.min(sk)) / s_std)
     idx = int(np.argmax(np.abs(sk[:-1])))
@@ -152,6 +146,8 @@ def von_neumann_testi(x, alpha=0.01):
     n = len(x)
     num = np.sum(np.diff(x) ** 2)
     den = np.sum((x - np.mean(x)) ** 2)
+    if den == 0:
+        return False, 2.0, 0.5
     N_stat = float(num / den)
     z_vn = (N_stat - 2.0) / np.sqrt(4.0 * (n - 2.0) / ((n + 1.0) * (n - 1.0)))
     p = float(stats.norm.cdf(z_vn))
@@ -227,9 +223,8 @@ def lag1_otokorelasyon(x):
     """1. dereceden otokorelasyon katsayisi (r1) ve %95 guven sinirlari."""
     n = len(x)
     xm = np.mean(x)
-    pay = float(np.sum((x[:-1] - xm) * (x[1:] - xm)))
-    payda = float(np.sum((x - xm) ** 2))
-    r1 = pay / payda if payda != 0 else 0.0
+    payda = np.sum((x - xm) ** 2)
+    r1 = float(np.sum((x[:-1] - xm) * (x[1:] - xm)) / payda) if payda != 0 else 0.0
     sinir = 1.96 * np.sqrt(n - 2) / (n - 1)
     alt, ust = (-1.0 / (n - 1)) - sinir, (-1.0 / (n - 1)) + sinir
     return round(r1, 4), round(float(alt), 4), round(float(ust), 4), (r1 < alt or r1 > ust)
@@ -247,14 +242,11 @@ def mann_kendall_hesapla(x):
     return s, round(float(var_s), 4), round(float(z), 4), round(p, 4)
 
 
-def seriyi_adim_adim_incele(
-    seri_adi, yillar, x, tip="yagis", trend_arindir_hom=False,
-    hom_kayit_listesi=None, min_yil_esik=30, zorla_homojenlestir=False, zorla_tfpw=False
-):
+def seriyi_adim_adim_incele(seri_adi, yillar, x, tip="yagis", trend_arindir_hom=False, hom_kayit_listesi=None):
     """
     Tum asamalari (QA/QC -> 4'lu Homojenlik -> Homojenlestirme -> Lag-1 -> TFPW -> MK)
-    detayli aciklamalarla calistirir. Mini test modunda zorunlu dal secenekleriyle
-    tum mekanizmalarin el hesabiyla karsilastirilmasini saglar.
+    detayli aciklamalarla calistirir. Standart disi durumlarda (N < 30 vb.) KIRMIZI
+    uyari basar ancak hesaplamayi durdurmadan sonuna kadar surdurur.
     """
     print("\n" + "-" * 78)
     print(f"SERİ İNCELEMESİ: {seri_adi}")
@@ -264,12 +256,18 @@ def seriyi_adim_adim_incele(
     y = np.asarray(yillar)[mask]
     v = np.asarray(x, dtype=float)[mask]
 
-    # ASAMA 1: WMO VERİ UZUNLUĞU KONTROLÜ
-    print(f"[Asama 1 - QA/QC Veri Kontrolu] Periyot: {int(y.min())}-{int(y.max())} | Gecerli Yil Sayisi (N): {len(y)}")
-    if len(y) < min_yil_esik:
-        print(f"  -> KARAR: RED (Minimum {min_yil_esik} yillik veri sarti saglanamadi).")
+    if len(y) < 4:
+        kirmizi_uyari(f"[Asama 1 - QA/QC] RED: N={len(y)} (< 4). Istatistiksel hesaplama icin en az 4 yil gerekir.")
         return None
-    print(f"  -> KARAR: KABUL (N={len(y)} >= {min_yil_esik} sarti saglandi). Seri: {v.tolist()}")
+
+    # ASAMA 1: WMO VERİ UZUNLUĞU KONTROLÜ (STANDART DIŞI İSE KIRMIZI UYARI VERİR AMA DEVAM EDER)
+    print(f"[Asama 1 - QA/QC Veri Kontrolu] Periyot: {int(y.min())}-{int(y.max())} | Gecerli Yil Sayisi (N): {len(y)}")
+    if len(y) < 30:
+        wmo_durum = "RED (N < 30)"
+        kirmizi_uyari(f"  -> [STANDART DISI / RED] WMO-No. 100 (N >= 30) sarti saglanamadi (N={len(y)}). Test amacli devam ediliyor...")
+    else:
+        wmo_durum = "KABUL"
+        print(f"  -> {YESIL}KARAR: KABUL (N >= 30 sarti saglandi).{SIFIRLA}")
 
     # ASAMA 2: WIJNGAARD VD. (2003) 4'LÜ HOMOJENLİK TESTİ DETAYLI RAPORU
     if trend_arindir_hom:
@@ -282,33 +280,38 @@ def seriyi_adim_adim_incele(
         print("[Asama 2 - 4'lu Homojenlik Testi (Wijngaard vd., 2003)] (alpha = 0.01)")
 
     h = dortlu_homojenlik_degerlendir(y, v_test, alpha=0.01)
-    print(f"  1) Pettitt Testi      : Siralar={h['pet_r']} | U_k={h['pet_u']}")
-    print(f"                          K = {h['pet_k']} | p = {h['pet_p']} | Aday Yil = {h['pet_yil']} -> {'KIRILMA VAR' if h['pet_kir'] else 'Homojen'}")
+    if len(y) <= 10:
+        print(f"  * Pettitt Ara Adimlar : Siralar={h['pet_r']} | U_k={h['pet_u']}")
+    print(f"  1) Pettitt Testi      : K = {h['pet_k']} | p = {h['pet_p']} | Aday Yil = {h['pet_yil']} -> {'KIRILMA VAR' if h['pet_kir'] else 'Homojen'}")
     print(f"  2) SNHT Testi         : T = {h['snh_t']} | p = {h['snh_p']} | Aday Yil = {h['snh_yil']} -> {'KIRILMA VAR' if h['snh_kir'] else 'Homojen'}")
     print(f"  3) Buishand Range     : R = {h['bui_r']} | p = {h['bui_p']} | Aday Yil = {h['bui_yil']} -> {'KIRILMA VAR' if h['bui_kir'] else 'Homojen'}")
-    print(f"  4) Von Neumann Orani  : N = {h['von_n']} | p = {h['von_p']} -> {'KIRILMA VAR' if h['von_kir'] else 'Homojen'}")
-    print(f"  -> Wijngaard 4'lu Degerlendirme: {h['kirilma_sayisi']}/4 testte kirilma -> Sinif: {h['sinif']}")
+    print(f"  4) Von Neumann Orani  : N = {h['von_n']} | p = {h['von_p']} | (Kirilma yili vermez) -> {'KIRILMA VAR' if h['von_kir'] else 'Homojen'}")
 
-    # ASAMA 3: UYGULAMA KARARI (PETTITT BAZLI VEYA MİNİ TEST ZORUNLU MOD)
+    if h["kirilma_sayisi"] >= 2:
+        kirmizi_uyari(f"  -> [STANDART DISI] Wijngaard 4'lu Degerlendirme: {h['kirilma_sayisi']}/4 testte kirilma -> Sinif: {h['sinif']}")
+    else:
+        print(f"  -> Wijngaard 4'lu Degerlendirme: {h['kirilma_sayisi']}/4 testte kirilma -> Sinif: {h['sinif']}")
+
+    # ASAMA 3: UYGULAMA KARARI (YALNIZCA PETTITT TESTİNE GÖRE DEVAM EDİLİR)
     print("[Asama 3 - Uygulama Karari ve Tek Istasyon Homojenlestirme (Pettitt Bazli)]")
-    if h["pet_kir"] or zorla_homojenlestir:
+    if h["pet_kir"]:
         k_yil = h["pet_yil"]
-        neden = f"p ({h['pet_p']}) < 0.01" if h["pet_kir"] else "Mini Test (El Hesabi Dogrulama Modu)"
-        print(f"  -> ({neden}) nedeniyle {k_yil} yili kirilma noktasi secilerek duzeltme uygulaniyor:")
+        kirmizi_uyari(f"  -> [STANDART DISI] Pettitt p ({h['pet_p']}) < 0.01: {k_yil} yili baz alinarak duzeltme uygulaniyor:")
         v_duz, detay_sozluk, formul_aciklama = tek_istasyon_homojenlestir(y, v, k_yil, tip=tip)
         if detay_sozluk is not None:
             print(f"     Donemler: {k_yil} oncesi ({detay_sozluk['Once_Yil_Sayisi']} yil, Ort={detay_sozluk['Once_Ortalama']}) | "
                   f"{k_yil} sonrasi ({detay_sozluk['Sonra_Yil_Sayisi']} yil, Ort={detay_sozluk['Sonra_Ortalama']})")
             print(f"     Hesap   : {formul_aciklama}")
-            print(f"     Ham Seri      : {np.round(v, 4).tolist()}")
-            print(f"     Homojen Seri  : {np.round(v_duz, 4).tolist()}")
+            ornekler = [f"{int(detay_sozluk['Yillar'][i])}: {detay_sozluk['Ham_Degerler'][i]:.2f}->{detay_sozluk['Homojen_Degerler'][i]:.2f}"
+                        for i in range(min(3, len(y)))]
+            print(f"     Ornek (Ilk 3 yil): {', '.join(ornekler)}")
             v = v_duz
             uygulama_notu = f"Pettitt Kirilma ({k_yil}) -> {detay_sozluk['Kisa_Faktor']}"
             if hom_kayit_listesi is not None:
                 detay_sozluk["Seri"] = seri_adi
                 hom_kayit_listesi.append(detay_sozluk)
         else:
-            uygulama_notu = formul_aciklama
+            uygulama_notu = f"Pettitt Kirilma ({k_yil}) -> {formul_aciklama}"
     else:
         print(f"  -> Pettitt testi p ({h['pet_p']}) >= 0.01 (Homojen) oldugu icin duzeltme yapilmadan mevcut veriyle devam edildi.")
         uygulama_notu = f"Pettitt Homojen (p={h['pet_p']}) - Duzeltme Yok"
@@ -318,23 +321,17 @@ def seriyi_adim_adim_incele(
     print(f"[Asama 4 - Lag-1 Otokorelasyon & TFPW] r1 = {r1} | %95 Guven Araligi: [{alt_s}, {ust_s}]")
 
     t_float = np.asarray(y, dtype=float)
-    if otokor_var or zorla_tfpw:
-        neden_tfpw = "r1 guven araligi disinda" if otokor_var else "Mini Test (TFPW El Hesabi Dogrulama Modu)"
+    if otokor_var:
         beta0 = sens_slope(t_float, v)
-        # El hesabindaki t=1..N indekslemesiyle birebir ayni kalinti degerlerini gostermek icin:
-        t_indis = np.arange(1, len(v) + 1, dtype=float)
-        y_detrend = v - beta0 * t_indis
+        y_detrend = v - beta0 * t_float
         r1_d, _, _, _ = lag1_otokorelasyon(y_detrend)
-        v_final = (y_detrend[1:] - r1_d * y_detrend[:-1]) + beta0 * t_indis[1:]
-        t_final = t_indis[1:]
+        v_final = (y_detrend[1:] - r1_d * y_detrend[:-1]) + beta0 * t_float[1:]
+        t_final = t_float[1:]
         mk_yontem = "TFPW + MK"
-        print(f"  -> KARAR: TFPW uygulandi ({neden_tfpw}):")
-        print(f"     1) Ilk Sen egimi (beta0) = {beta0:.4f}")
-        print(f"     2) Trendden arindirilmis Y_t = {np.round(y_detrend, 4).tolist()} | Kalinti r1* = {r1_d}")
-        print(f"     3) On-beyazlatma + Trend geri ekleme (Yeni N={len(v_final)}): {np.round(v_final, 4).tolist()}")
+        kirmizi_uyari(f"  -> [OTOKORELASYON VAR] r1 guven araligi disinda. TFPW uygulandi (beta0={beta0:.4f}, r1*={r1_d}).")
     else:
         v_final = v
-        t_final = np.arange(1, len(v) + 1, dtype=float)
+        t_final = t_float
         mk_yontem = "Klasik MK"
         print("  -> KARAR: Anlamli otokorelasyon YOK. Seri bozulmadan Klasik MK'ye aktarildi.")
 
@@ -349,17 +346,17 @@ def seriyi_adim_adim_incele(
 
     return {
         "Seri": seri_adi,
-        "N": len(y),
+        "N_Yil": len(y),
+        "WMO": wmo_durum,
         "Pettitt_p": h["pet_p"],
         "SNHT_p": h["snh_p"],
         "Buishand_p": h["bui_p"],
         "VonNeumann_p": h["von_p"],
         "Wijngaard_Sinif": f"{h['kirilma_sayisi']}/4 - {h['sinif']}",
-        "Uygulama": uygulama_notu,
+        "Uygulama_Karari (Pettitt)": uygulama_notu,
         "Lag1_r1": r1,
         "MK_Yontem": mk_yontem,
         "MK_S": s_ist,
-        "Var_S": var_s,
         "MK_Z": z_skor,
         "MK_p": p_mk,
         "Sens_Slope": beta_son,
@@ -368,77 +365,13 @@ def seriyi_adim_adim_incele(
 
 
 # ==============================================================================
-# 3. MİNİ SERİ TEST MODU (HAZIR 6 ELEMANLI SETLERLE EL HESABI DOĞRULAMA)
+# 3. ANA ÇALIŞTIRMA BLOĞU (TEK GİRİŞ NOKTASI: MİNİ VEYA GERÇEK DOSYALAR)
 # ==============================================================================
-def mini_seri_testi():
-    """
-    Kod icindeki 6 elemanli hazir veri setlerini calistirir:
-    - Hem ham (dokunulmamis) halleriyle standart istatistiksel karari gosterir,
-    - Hem de el hesabiyla karsilastirabilmeniz icin Set 1'de Homojenizasyon,
-      Set 2'de TFPW adimlarini zorunlu calistirarak sonuclari yan yana sunar.
-    """
-    print("\n" + "#" * 78)
-    print("MİNİ SERİ DOĞRULAMA MODU (N = 6, EL HESABI KARŞILAŞTIRMA)")
-    print("#" * 78)
-
-    sonuclar = []
-
-    # 1. SET 1: [2, 2, 2, 6, 7, 5]
-    s1 = HAZIR_MINI_SETLER["set1_standart_sureli_max_yagis"]
-    x1_temiz = s1["degerler"][(s1["degerler"] >= s1["alt_sinir"]) & (s1["degerler"] <= s1["ust_sinir"])]
-
-    # 1A) Ham seri uzerinden standart akis (Homojenizasyon olmadan -> Klasik MK)
-    sonuclar.append(seriyi_adim_adim_incele(
-        seri_adi="Set 1 (HAM - Duzeltmesiz) [2,2,2,6,7,5]",
-        yillar=s1["yillar"], x=x1_temiz, tip=s1["tip"],
-        trend_arindir_hom=False, min_yil_esik=5,
-        zorla_homojenlestir=False, zorla_tfpw=False
-    ))
-
-    # 1B) Oransal Homojenizasyon (k=3.0) uygulanmis haliyle akis
-    sonuclar.append(seriyi_adim_adim_incele(
-        seri_adi="Set 1 (HOMOJENIZE k=3.0) [6,6,6,6,7,5]",
-        yillar=s1["yillar"], x=x1_temiz, tip=s1["tip"],
-        trend_arindir_hom=False, min_yil_esik=5,
-        zorla_homojenlestir=True, zorla_tfpw=False
-    ))
-
-    # 2. SET 2: [-5, -4, -1, 1, 4, 5]
-    s2 = HAZIR_MINI_SETLER["set2_gunluk_veri_maksimum_sicakliklar"]
-    x2_temiz = s2["degerler"][(s2["degerler"] >= s2["alt_sinir"]) & (s2["degerler"] <= s2["ust_sinir"])]
-
-    # 2A) Ham seri uzerinden Klasik MK (TFPW olmadan)
-    sonuclar.append(seriyi_adim_adim_incele(
-        seri_adi="Set 2 (HAM - Klasik MK) [-5,-4,-1,1,4,5]",
-        yillar=s2["yillar"], x=x2_temiz, tip=s2["tip"],
-        trend_arindir_hom=False, min_yil_esik=5,
-        zorla_homojenlestir=False, zorla_tfpw=False
-    ))
-
-    # 2B) TFPW (Yue vd., 2002) uygulanmis haliyle TFPW + MK
-    sonuclar.append(seriyi_adim_adim_incele(
-        seri_adi="Set 2 (TFPW + MK) [-4,-1,1,4,5]",
-        yillar=s2["yillar"], x=x2_temiz, tip=s2["tip"],
-        trend_arindir_hom=False, min_yil_esik=5,
-        zorla_homojenlestir=False, zorla_tfpw=True
-    ))
-
-    df_mini = pd.DataFrame([s for s in sonuclar if s is not None])
-    pd.set_option("display.max_columns", None)
-    pd.set_option("display.width", 1400)
-    print("\n" + "=" * 78)
-    print("MİNİ SERİ TESTİ KARŞILAŞTIRMALI ÖZET TABLOSU (EL HESABI TEYİDİ)")
-    print("=" * 78)
-    print(df_mini.to_string(index=False))
-
-
-# ==============================================================================
-# 4. GERÇEK MGM DOSYALARI İLE ÇALIŞMA MODU
-# ==============================================================================
-def gercek_veri_calistir():
+def main():
     sonuclar = []
     hom_kayitlari = []
 
+    # --- BÖLÜM 1: GÜNLÜK GÖZLEM METİN DOSYASI (.txt) ---
     txt_ad, txt_icerik = dosya_sec_dialog(
         asama_basligi="BOLUM 1/2: Gunluk Sicaklik veya Yagis (.txt) Dosyasini Secin",
         aciklama="Beklenen Format: Istasyon_No | Istasyon_Adi | YIL | AY | GUN | DEGER",
@@ -461,6 +394,8 @@ def gercek_veri_calistir():
         df_t = df_t.dropna(subset=["YIL", "AY"]).copy()
         df_t["YIL"] = df_t["YIL"].astype(int)
         df_t["AY"] = df_t["AY"].astype(int)
+
+        # Tamamlanmamis 2026 yilini haric tut
         df_t = df_t[df_t["YIL"] <= 2025].copy()
 
         if "Istasyon_No" in df_t.columns and "Istasyon_Adi" in df_t.columns:
@@ -471,29 +406,36 @@ def gercek_veri_calistir():
             df_t["Istasyon_Etiket"] = "Istasyon"
 
         is_yagis = ("yagis" in deger_kol.lower()) or ("yağış" in deger_kol.lower())
+        print(f"\n[QA/QC BILGISI] Algilanan Parametre: {'GUNLUK YAGIS' if is_yagis else 'GUNLUK SICAKLIK'} ({deger_kol})")
+
         for ist_adi, grup in df_t.groupby("Istasyon_Etiket"):
             grup = grup.copy()
             if is_yagis:
+                print(f"  -> {ist_adi}: Bos gunler 0.0 mm atandi, [0, 500] mm disi fiziksel hatalar temizlendi.")
                 grup["DEGER"] = grup["DEGER"].fillna(0.0)
                 grup.loc[(grup["DEGER"] < 0) | (grup["DEGER"] > 500), "DEGER"] = np.nan
-                gecerli_yillar = grup.groupby("YIL")["DEGER"].count()
-                grup_temiz = grup[grup["YIL"].isin(gecerli_yillar[gecerli_yillar >= 1].index)]
+                yillik_sayim = grup.groupby("YIL")["DEGER"].count()
+                gecerli_yillar = yillik_sayim[yillik_sayim >= 1].index
+                grup_temiz = grup[grup["YIL"].isin(gecerli_yillar)]
                 yillik_top = grup_temiz.groupby("YIL")["DEGER"].sum().reset_index()
                 yillik_mak = grup_temiz.groupby("YIL")["DEGER"].max().reset_index()
                 sonuclar.append(seriyi_adim_adim_incele(f"{ist_adi} | Yillik Toplam Yagis (mm)", yillik_top["YIL"], yillik_top["DEGER"], tip="yagis", trend_arindir_hom=False, hom_kayit_listesi=hom_kayitlari))
                 sonuclar.append(seriyi_adim_adim_incele(f"{ist_adi} | Gunluk Maks. Yagis (mm)", yillik_mak["YIL"], yillik_mak["DEGER"], tip="yagis", trend_arindir_hom=False, hom_kayit_listesi=hom_kayitlari))
             else:
+                print(f"  -> {ist_adi}: [-45, 55] °C disi hatalar temizlendi, ayda >5 gun eksik aylar ve <330 gunluk yillar elendi.")
                 grup.loc[(grup["DEGER"] < -45) | (grup["DEGER"] > 55), "DEGER"] = np.nan
                 aylik_eksik = grup.groupby(["YIL", "AY"])["DEGER"].apply(lambda s: s.isna().sum())
                 for (y_i, m_i) in aylik_eksik[aylik_eksik > 5].index:
                     grup.loc[(grup["YIL"] == y_i) & (grup["AY"] == m_i), "DEGER"] = np.nan
-                gecerli_yillar = grup.groupby("YIL")["DEGER"].count()
-                grup_temiz = grup[grup["YIL"].isin(gecerli_yillar[gecerli_yillar >= 330].index)]
+                yillik_sayim = grup.groupby("YIL")["DEGER"].count()
+                gecerli_yillar = yillik_sayim[yillik_sayim >= 330].index
+                grup_temiz = grup[grup["YIL"].isin(gecerli_yillar)]
                 yillik_ort = grup_temiz.groupby("YIL")["DEGER"].mean().reset_index()
                 yillik_mak = grup_temiz.groupby("YIL")["DEGER"].max().reset_index()
                 sonuclar.append(seriyi_adim_adim_incele(f"{ist_adi} | Yillik Ort. {deger_kol}", yillik_ort["YIL"], yillik_ort["DEGER"], tip="sicaklik", trend_arindir_hom=True, hom_kayit_listesi=hom_kayitlari))
                 sonuclar.append(seriyi_adim_adim_incele(f"{ist_adi} | Yillik Maks. {deger_kol}", yillik_mak["YIL"], yillik_mak["DEGER"], tip="sicaklik", trend_arindir_hom=True, hom_kayit_listesi=hom_kayitlari))
 
+    # --- BÖLÜM 2: STANDART SÜRELİ MAKSİMUM YAĞIŞ (.xlsx / .csv) ---
     std_ad, std_icerik = dosya_sec_dialog(
         asama_basligi="BOLUM 2/2: Standart Sureli Maksimum Yagis (.xlsx / .csv) Dosyasini Secin",
         aciklama="Beklenen Format: MGM TABLO sayfasi (5dk - 24sa standart sureli maksimum yagislar)",
@@ -502,7 +444,11 @@ def gercek_veri_calistir():
 
     if std_icerik is not None:
         try:
-            df_x = pd.read_excel(std_icerik, sheet_name="TABLO", header=None) if std_ad.lower().endswith(".xlsx") else pd.read_csv(std_icerik, header=None)
+            if std_ad.lower().endswith(".xlsx"):
+                df_x = pd.read_excel(std_icerik, sheet_name="TABLO", header=None)
+            else:
+                df_x = pd.read_csv(std_icerik, header=None)
+
             ist_std = str(df_x.iloc[1, 0]).replace("METEOROLOJİ İSTASYONU", "").strip()
             sureler = ["5dk", "10dk", "15dk", "30dk", "1sa", "2sa", "3sa", "4sa", "5sa", "6sa", "8sa", "12sa", "18sa", "24sa"]
             satirlar = []
@@ -513,34 +459,51 @@ def gercek_veri_calistir():
                         satirlar.append([yil] + list(pd.to_numeric(df_x.iloc[i, 1:15], errors="coerce").values))
                 except (ValueError, TypeError):
                     break
+
             df_std = pd.DataFrame(satirlar, columns=["Yil"] + sureler).sort_values("Yil").reset_index(drop=True)
+            negatif_hata = int((df_std[sureler] < 0).sum().sum())
+            monotonluk_hatasi = sum(1 for _, r in df_std.iterrows() if np.any(np.diff(r[sureler].values) < -1e-6))
+            print(f"\n[QA/QC BILGISI] {ist_std} Standart Sureli Tablo -> N={len(df_std)} yil | Negatif Hata={negatif_hata}, Monotonluk Hatasi={monotonluk_hatasi}")
+
             for s in sureler:
                 sonuclar.append(seriyi_adim_adim_incele(f"{ist_std} | Standart {s} (mm)", df_std["Yil"], df_std[s], tip="yagis", trend_arindir_hom=False, hom_kayit_listesi=hom_kayitlari))
         except Exception as e:
-            print(f"[HATA] Standart sureli dosya okunamadi: {e}")
+            kirmizi_uyari(f"[HATA] Standart sureli dosya okunamadi: {e}")
 
+    # --- ÖZET TABLO VE İSTEĞE BAĞLI EXCEL ÇIKTISI ---
     sonuclar = [s for s in sonuclar if s is not None]
     if sonuclar:
         df_sonuc = pd.DataFrame(sonuclar)
         pd.set_option("display.max_columns", None)
         pd.set_option("display.width", 1400)
         print("\n" + "=" * 78)
-        print("NIHAI OZET TABLO")
+        print("NIHAI OZET TABLO (4'LU WIJNGAARD BILGISI + PETTITT UYGULAMASI + TFPW + MK)")
         print("=" * 78)
         print(df_sonuc.to_string(index=False))
 
-
-def main():
-    print("=" * 78)
-    print("HIDROKLIMATOLOJIK ZAMAN SERISI ANALIZ ARACI (pamukkaleyl.py)")
-    print("  [1] Mini Seri Testi (Kod icindeki 6 elemanli hazir setlerle el hesabi teyidi)")
-    print("  [2] Gercek MGM Verileri (Dosya secme penceresi ile .txt / .xlsx yukle)")
-    print("=" * 78)
-    secim = input("Calistirma modunu secin (1 veya 2) [Varsayilan 1]: ").strip()
-    if secim == "2":
-        gercek_veri_calistir()
+        if COLAB_ORTAMI:
+            cevap = input("\nTum sonuclari ve homojenlestirme adimlarini Excel (.xlsx) olarak indirmek ister misiniz? (e/h): ").strip().lower()
+            if cevap == "e":
+                cikti_adi = "QAQC_4luHomojenlik_Pettitt_MK_Raporu.xlsx"
+                with pd.ExcelWriter(cikti_adi) as writer:
+                    df_sonuc.to_excel(writer, sheet_name="Ozet_Sonuclar", index=False)
+                    if hom_kayitlari:
+                        detay_satirlar = []
+                        for kayit in hom_kayitlari:
+                            for idx_y in range(len(kayit["Yillar"])):
+                                detay_satirlar.append({
+                                    "Seri": kayit["Seri"],
+                                    "Yil": int(kayit["Yillar"][idx_y]),
+                                    "Kirilma_Yili": kayit["Kirilma_Yili"],
+                                    "Ham_Deger": round(float(kayit["Ham_Degerler"][idx_y]), 3),
+                                    "Homojen_Deger": round(float(kayit["Homojen_Degerler"][idx_y]), 3),
+                                    "Uygulanan_Islem": kayit["Kisa_Faktor"]
+                                })
+                        pd.DataFrame(detay_satirlar).to_excel(writer, sheet_name="Homojenlestirme_Detay", index=False)
+                files.download(cikti_adi)
+                print(f"{YESIL}[OK] Indirildi: {cikti_adi}{SIFIRLA}")
     else:
-        mini_seri_testi()
+        kirmizi_uyari("\n[UYARI] Islenecek herhangi bir dosya secilmedi.")
 
 
 if __name__ == "__main__":
