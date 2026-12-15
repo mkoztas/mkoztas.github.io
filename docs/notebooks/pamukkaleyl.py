@@ -72,9 +72,9 @@ def dosya_sec_dialog(asama_basligi, aciklama, izinli_uzantilar):
             return None, None
 
 
-# ==============================================================================
-# 2. İSTATİSTİKSEL TESTLER (4'LÜ WIJNGAARD + PETTITT UYGULAMA + TFPW + MK)
-# ==============================================================================
+# ========================================================================================================
+# 2. İSTATİSTİKSEL TESTLER (4'LÜ WIJNGAARD + PETTITT UYGULAMA + TFPW + MK + INNOVATIVE SEN TREND ANALYSIS)
+# ========================================================================================================
 def sens_slope(t, x):
     """Sen's Egimi: Tum ikili noktalar arasindaki egimlerin medyani."""
     egimler = [
@@ -241,6 +241,26 @@ def mann_kendall_hesapla(x):
     p = float(2.0 * (1.0 - stats.norm.cdf(abs(z))))
     return s, round(float(var_s), 4), round(float(z), 4), round(p, 4)
 
+def yenilikci_sen_ita(x):
+    """Yenilikci Sen (ITA - Sen 2012, 2017) trend egimi ve %95 guven sinirlari."""
+    x = np.asarray(x, dtype=float)
+    # Tek sayili uzunluklarda tam ortadaki eleman atilarak iki esit yari olusturulur
+    if len(x) % 2 != 0:
+        x = np.delete(x, len(x) // 2)
+    n = len(x)
+    yarim = n // 2
+    x1 = np.sort(x[:yarim])
+    x2 = np.sort(x[yarim:])
+
+    s_ita = 2.0 * (np.mean(x2) - np.mean(x1)) / n
+    rho = float(np.corrcoef(x1, x2)[0, 1]) if (np.std(x1) > 0 and np.std(x2) > 0) else 0.0
+    sigma_s = (2.0 * np.sqrt(2.0) / (n * np.sqrt(n))) * np.std(x, ddof=1) * np.sqrt(max(0.0, 1.0 - rho))
+    sinir_95 = 1.96 * sigma_s
+
+    anlamli = abs(s_ita) > sinir_95
+    karar = ("Artan Trend (ITA)" if s_ita > 0 else "Azalan Trend (ITA)") if anlamli else "Trend Yok (ITA)"
+    return round(float(s_ita), 4), round(float(sinir_95), 4), karar
+    
 
 def seriyi_adim_adim_incele(seri_adi, yillar, x, tip="yagis", trend_arindir_hom=False, hom_kayit_listesi=None):
     """
