@@ -241,6 +241,7 @@ def mann_kendall_hesapla(x):
     p = float(2.0 * (1.0 - stats.norm.cdf(abs(z))))
     return s, round(float(var_s), 4), round(float(z), 4), round(p, 4)
 
+
 def yenilikci_sen_ita(x):
     """Yenilikci Sen (ITA - Sen 2012, 2017) trend egimi ve %95 guven sinirlari."""
     x = np.asarray(x, dtype=float)
@@ -258,13 +259,13 @@ def yenilikci_sen_ita(x):
     sinir_95 = 1.96 * sigma_s
 
     anlamli = abs(s_ita) > sinir_95
-    karar = ("Artan Trend (ITA)" if s_ita > 0 else "Azalan Trend (ITA)") if anlamli else "Trend Yok (ITA)"
+    karar = ("Artan Trend (Anlamli)" if s_ita > 0 else "Azalan Trend (Anlamli)") if anlamli else "Trend Yok"
     return round(float(s_ita), 4), round(float(sinir_95), 4), karar
-    
+
 
 def seriyi_adim_adim_incele(seri_adi, yillar, x, tip="yagis", trend_arindir_hom=False, hom_kayit_listesi=None):
     """
-    Tum asamalari (QA/QC -> 4'lu Homojenlik -> Homojenlestirme -> Lag-1 -> TFPW -> MK)
+    Tum asamalari (QA/QC -> 4'lu Homojenlik -> Homojenlestirme -> Lag-1 -> TFPW -> MK -> ITA)
     detayli aciklamalarla calistirir. Standart disi durumlarda (N < 30 vb.) KIRMIZI
     uyari basar ancak hesaplamayi durdurmadan sonuna kadar surdurur.
     """
@@ -364,6 +365,10 @@ def seriyi_adim_adim_incele(seri_adi, yillar, x, tip="yagis", trend_arindir_hom=
     print(f"[Asama 5 - Mann-Kendall & Sen's Slope] S = {s_ist} | Var(S) = {var_s} | Z = {z_skor} | p = {p_mk}")
     print(f"  -> Sen's Slope = {beta_son:+.4f} {birim} | Nihai Karar (alpha = 0.05): {sonuc_karar}")
 
+    # ASAMA 6: YENİLİKÇİ ŞEN TREND ANALİZİ (ITA - ŞEN, 2012; 2017)
+    ita_egim, ita_sinir95, ita_karar = yenilikci_sen_ita(v)
+    print(f"[Asama 6 - Yenilikci Sen (ITA) Trend Analizi] s_ITA = {ita_egim:+.4f} {birim} | %95 Guven Siniri = ±{ita_sinir95:.4f} -> {ita_karar}")
+
     return {
         "Seri": seri_adi,
         "N_Yil": len(y),
@@ -380,7 +385,10 @@ def seriyi_adim_adim_incele(seri_adi, yillar, x, tip="yagis", trend_arindir_hom=
         "MK_Z": z_skor,
         "MK_p": p_mk,
         "Sens_Slope": beta_son,
-        "Sonuc": sonuc_karar
+        "MK_Sonuc": sonuc_karar,
+        "ITA_Egim": ita_egim,
+        "ITA_Sinir_95": ita_sinir95,
+        "ITA_Sonuc": ita_karar
     }
 
 
@@ -495,16 +503,16 @@ def main():
     if sonuclar:
         df_sonuc = pd.DataFrame(sonuclar)
         pd.set_option("display.max_columns", None)
-        pd.set_option("display.width", 1400)
+        pd.set_option("display.width", 1600)
         print("\n" + "=" * 78)
-        print("NIHAI OZET TABLO (4'LU WIJNGAARD BILGISI + PETTITT UYGULAMASI + TFPW + MK)")
+        print("NIHAI OZET TABLO (4'LU WIJNGAARD + PETTITT + TFPW + MK + YENILIKCI SEN ITA)")
         print("=" * 78)
         print(df_sonuc.to_string(index=False))
 
         if COLAB_ORTAMI:
             cevap = input("\nTum sonuclari ve homojenlestirme adimlarini Excel (.xlsx) olarak indirmek ister misiniz? (e/h): ").strip().lower()
             if cevap == "e":
-                cikti_adi = "QAQC_4luHomojenlik_Pettitt_MK_Raporu.xlsx"
+                cikti_adi = "QAQC_4luHomojenlik_Pettitt_MK_ITA_Raporu.xlsx"
                 with pd.ExcelWriter(cikti_adi) as writer:
                     df_sonuc.to_excel(writer, sheet_name="Ozet_Sonuclar", index=False)
                     if hom_kayitlari:
