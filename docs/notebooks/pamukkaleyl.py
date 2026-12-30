@@ -364,16 +364,32 @@ def seriyi_adim_adim_incele(seri_adi, yillar, x, istasyon_adi="", parametre_adi=
         mk_yontem = "Klasik MK"
         gunluk_yaz("  -> KARAR: Anlamli otokorelasyon YOK. Seri bozulmadan Klasik MK'ye aktarildi.")
 
-    s_ist, var_s, z_skor, p_mk = mann_kendall_hesapla(v_final)
+s_ist, var_s, z_skor, p_mk = mann_kendall_hesapla(v_final)
     beta_son = round(sens_slope(t_final, v_final), 4)
     birim = "mm/yil" if tip == "yagis" else "°C/yil"
-    sonuc_karar = ("Artan Trend (Anlamli)" if z_skor > 0 else "Azalan Trend (Anlamli)") if p_mk < 0.05 else "Trend Yok (p >= 0.05)"
+
+    # 1) MK Karari (Sembollu)
+    if p_mk < 0.05:
+        sonuc_karar = "⬆️ Artan" if z_skor > 0 else "⬇️ Azalan"
+    else:
+        sonuc_karar = "⬜ Trend Yok"
+
+    # 2) Sen's Slope Egim + Karar (Sayi + Sembol)
+    # Egim yonu > 0 ise Artan, < 0 ise Azalan, == 0 ise Trend Yok
+    if beta_son > 0:
+        sens_etiket = f"{beta_son:+.4f} (⬆️ Artan)"
+    elif beta_son < 0:
+        sens_etiket = f"{beta_son:+.4f} (⬇️ Azalan)"
+    else:
+        sens_etiket = f"{beta_son:+.4f} (⬜ Trend Yok)"
 
     gunluk_yaz(f"[Asama 5 - Mann-Kendall & Sen's Slope] S = {s_ist} | Var(S) = {var_s} | Z = {z_skor} | p = {p_mk}")
-    gunluk_yaz(f"  -> Sen's Slope = {beta_son:+.4f} {birim} | Nihai Karar (alpha = 0.05): {sonuc_karar}")
+    gunluk_yaz(f"  -> Sen's Slope = {sens_etiket} {birim} | MK Karar (alpha = 0.05): {sonuc_karar}")
 
+    # 3) Yenilikci Sen (ITA) Karari
     ita_egim, ita_sinir95, ita_karar = yenilikci_sen_ita(v)
-    gunluk_yaz(f"[Asama 6 - Yenilikci Sen (ITA) Trend Analizi] s_ITA = {ita_egim:+.4f} {birim} | %95 Guven Siniri = ±{ita_sinir95:.4f} -> {ita_karar}")
+    ita_etiket = f"{ita_egim:+.4f} ({ita_karar})"
+    gunluk_yaz(f"[Asama 6 - Yenilikci Sen (ITA) Trend Analizi] s_ITA = {ita_etiket} {birim} | %95 Guven Siniri = ±{ita_sinir95:.4f}")
 
     return {
         "Istasyon": istasyon_adi or seri_adi.split("|")[0].strip(),
@@ -395,11 +411,13 @@ def seriyi_adim_adim_incele(seri_adi, yillar, x, istasyon_adi="", parametre_adi=
         "Var_S": var_s,
         "MK_Z": z_skor,
         "MK_p": p_mk,
-        "Sens_Slope": beta_son,
+        "Sens_Slope": beta_son,          # Excel'de grafik/formul icin saf sayi olarak kalir
+        "Sens_Slope_Karar": sens_etiket, # Konsol ve Yonetici Ozeti icin sembollu metin
         "MK_Sonuc": sonuc_karar,
-        "ITA_Egim": ita_egim,
+        "ITA_Egim": ita_egim,            # Excel'de grafik/formul icin saf sayi olarak kalir
         "ITA_Sinir_95": ita_sinir95,
-        "ITA_Sonuc": ita_karar
+        "ITA_Sonuc": ita_karar,
+        "ITA_Egim_Karar": ita_etiket     # Konsol ve Yonetici Ozeti icin sembollu metin
     }
 
 
