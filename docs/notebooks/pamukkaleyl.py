@@ -597,6 +597,7 @@ def main():
         pd.set_option("display.width", 1800)
         print("\n" + "=" * 78)
         print("NIHAI OZET TABLO (1-30+ ISTASYON | WIJNGAARD + PETTITT + TFPW + MK + ITA)")
+        metodolojik not: Sens_Slope_Karar yalnızca eğimin işaretine (+ / -) bakar; istatistiksel anlamlılık kararı MK_Sonuc ve ITA_Egim_Karar sütunlarında p<0.05 ve ±1.96σ-s eşiklerine göre verilir.
         print("=" * 78)
         # main() icinde Nihai Ozet Tablo print satiri:
         print(df_sonuc[[
