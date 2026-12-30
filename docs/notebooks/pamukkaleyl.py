@@ -364,7 +364,7 @@ def seriyi_adim_adim_incele(seri_adi, yillar, x, istasyon_adi="", parametre_adi=
         mk_yontem = "Klasik MK"
         gunluk_yaz("  -> KARAR: Anlamli otokorelasyon YOK. Seri bozulmadan Klasik MK'ye aktarildi.")
 
-s_ist, var_s, z_skor, p_mk = mann_kendall_hesapla(v_final)
+    s_ist, var_s, z_skor, p_mk = mann_kendall_hesapla(v_final)
     beta_son = round(sens_slope(t_final, v_final), 4)
     birim = "mm/yil" if tip == "yagis" else "°C/yil"
 
