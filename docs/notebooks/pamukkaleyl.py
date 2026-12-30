@@ -433,11 +433,13 @@ def raporlari_kaydet(df_sonuc, hom_kayitlari):
         f.write("\n".join(GUNLUK_SATIRLARI) + "\n")
 
     # 2. 4 Sekmeli Excel Raporu
+    # raporlari_kaydet() icinde:
     ozet_kolonlar = [
         "Istasyon", "Parametre", "Periyot", "N_Yil", "WMO",
-        "Wijngaard_Sinif", "MK_Yontem", "MK_Z", "MK_p", "Sens_Slope", "MK_Sonuc",
-        "ITA_Egim", "ITA_Sonuc"
+        "Wijngaard_Sinif", "MK_Yontem", "MK_Z", "MK_p",
+        "Sens_Slope_Karar", "MK_Sonuc", "ITA_Egim_Karar"
     ]
+    
     df_ozet = df_sonuc[ozet_kolonlar].copy()
 
     # Sekme 2: Istasyon x Parametre Matrisi (MK Sonucu)
