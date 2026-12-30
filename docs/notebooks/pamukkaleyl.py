@@ -598,7 +598,11 @@ def main():
         print("\n" + "=" * 78)
         print("NIHAI OZET TABLO (1-30+ ISTASYON | WIJNGAARD + PETTITT + TFPW + MK + ITA)")
         print("=" * 78)
-        print(df_sonuc[["Istasyon", "Parametre", "N_Yil", "WMO", "MK_Yontem", "MK_Z", "MK_p", "Sens_Slope", "MK_Sonuc", "ITA_Egim", "ITA_Sonuc"]].to_string(index=False))
+        # main() icinde Nihai Ozet Tablo print satiri:
+        print(df_sonuc[[
+            "Istasyon", "Parametre", "N_Yil", "WMO", "MK_Yontem",
+            "MK_Z", "MK_p", "Sens_Slope_Karar", "MK_Sonuc", "ITA_Egim_Karar"
+        ]].to_string(index=False))
 
         raporlari_kaydet(df_sonuc, hom_kayitlari)
     else:
