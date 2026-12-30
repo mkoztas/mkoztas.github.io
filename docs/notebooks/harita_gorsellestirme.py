@@ -11,7 +11,6 @@ try:
     import cartopy.feature as cfeature
     CARTOPY_VAR = True
 except ImportError:
-    !pip -q install cartopy
     import cartopy.crs as ccrs
     import cartopy.feature as cfeature
     CARTOPY_VAR = True
