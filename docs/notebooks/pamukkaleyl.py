@@ -277,9 +277,9 @@ def yenilikci_sen_ita(x):
     rho = float(np.corrcoef(x1, x2)[0, 1]) if (np.std(x1) > 0 and np.std(x2) > 0) else 0.0
     sigma_s = (2.0 * np.sqrt(2.0) / (n * np.sqrt(n))) * np.std(x, ddof=1) * np.sqrt(max(0.0, 1.0 - rho))
     sinir_95 = 1.96 * sigma_s
-
+    
     anlamli = abs(s_ita) > sinir_95
-    karar = ("Artan Trend (Anlamli)" if s_ita > 0 else "Azalan Trend (Anlamli)") if anlamli else "Trend Yok"
+    karar = ("⬆️ Artan" if s_ita > 0 else "⬇️ Azalan") if anlamli else "⬜ T.Yok"
     return round(float(s_ita), 4), round(float(sinir_95), 4), karar
 
 
