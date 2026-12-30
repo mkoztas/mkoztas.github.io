@@ -279,7 +279,7 @@ def yenilikci_sen_ita(x):
     sinir_95 = 1.96 * sigma_s
     
     anlamli = abs(s_ita) > sinir_95
-    karar = ("⬆️ Artan" if s_ita > 0 else "⬇️ Azalan") if anlamli else "⬜ T.Yok"
+    karar = ("⬆️ Artan" if s_ita > 0 else "⬇️ Azalan") if anlamli else "⬜ EğimYok"
     return round(float(s_ita), 4), round(float(sinir_95), 4), karar
 
 
@@ -372,7 +372,7 @@ def seriyi_adim_adim_incele(seri_adi, yillar, x, istasyon_adi="", parametre_adi=
     if p_mk < 0.05:
         sonuc_karar = "⬆️ Artan" if z_skor > 0 else "⬇️ Azalan"
     else:
-        sonuc_karar = "⬜ Trend Yok"
+        sonuc_karar = "⬜ EğimYok"
 
     # 2) Sen's Slope Egim + Karar (Sayi + Sembol)
     if beta_son > 0:
@@ -380,7 +380,7 @@ def seriyi_adim_adim_incele(seri_adi, yillar, x, istasyon_adi="", parametre_adi=
     elif beta_son < 0:
         sens_etiket = f"{beta_son:+.4f} (⬇️ Azalan)"
     else:
-        sens_etiket = f"{beta_son:+.4f} (⬜ Trend Yok)"
+        sens_etiket = f"{beta_son:+.4f} (⬜ EğimYok)"
 
     gunluk_yaz(f"[Asama 5 - Mann-Kendall & Sen's Slope] S = {s_ist} | Var(S) = {var_s} | Z = {z_skor} | p = {p_mk}")
     gunluk_yaz(f"  -> Sen's Slope = {sens_etiket} {birim} | MK Karar (alpha = 0.05): {sonuc_karar}")
@@ -595,7 +595,7 @@ def main():
         pd.set_option("display.width", 1800)
         print("\n" + "=" * 78)
         print("NIHAI OZET TABLO (1-30+ ISTASYON | WIJNGAARD + PETTITT + TFPW + MK + ITA)")
-        print("metodolojik not: Sens_Slope_Karar yalnızca eğimin işaretine (+ / -) bakar; istatistiksel anlamlılık kararı MK_Sonuc ve ITA_Egim_Karar sütunlarında p<0.05 ve ±1.96σ-s eşiklerine göre verilir.")
+        print("metodolojik not: Sens_Slope_Karar yalnızca eğimin işaretine (+ / -) bakar;\n istatistiksel anlamlılık kararı MK_Sonuc ve ITA_Egim_Karar \n sütunlarında p<0.05 ve ±1.96σ-s eşiklerine göre verilir.")
         print("=" * 78)
         # main() icinde Nihai Ozet Tablo print satiri:
         print(df_sonuc[[
