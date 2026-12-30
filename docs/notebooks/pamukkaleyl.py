@@ -375,7 +375,6 @@ def seriyi_adim_adim_incele(seri_adi, yillar, x, istasyon_adi="", parametre_adi=
         sonuc_karar = "⬜ Trend Yok"
 
     # 2) Sen's Slope Egim + Karar (Sayi + Sembol)
-    # Egim yonu > 0 ise Artan, < 0 ise Azalan, == 0 ise Trend Yok
     if beta_son > 0:
         sens_etiket = f"{beta_son:+.4f} (⬆️ Artan)"
     elif beta_son < 0:
@@ -385,8 +384,7 @@ def seriyi_adim_adim_incele(seri_adi, yillar, x, istasyon_adi="", parametre_adi=
 
     gunluk_yaz(f"[Asama 5 - Mann-Kendall & Sen's Slope] S = {s_ist} | Var(S) = {var_s} | Z = {z_skor} | p = {p_mk}")
     gunluk_yaz(f"  -> Sen's Slope = {sens_etiket} {birim} | MK Karar (alpha = 0.05): {sonuc_karar}")
-
-    # 3) Yenilikci Sen (ITA) Karari
+# 3) Yenilikci Sen (ITA) Karari
     ita_egim, ita_sinir95, ita_karar = yenilikci_sen_ita(v)
     ita_etiket = f"{ita_egim:+.4f} ({ita_karar})"
     gunluk_yaz(f"[Asama 6 - Yenilikci Sen (ITA) Trend Analizi] s_ITA = {ita_etiket} {birim} | %95 Guven Siniri = ±{ita_sinir95:.4f}")
