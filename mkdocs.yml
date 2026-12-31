@@ -54,7 +54,7 @@ nav:
   - Çalışmalar:
       - Genel Bakış: calismalar.md
       - Veri İşleme: calismalar/veriisleme/
-      - Trend Haritaları ve Görselleştirme: calismalar/gorsellestirme/
+      - Trend Haritaları ve Görselleştirme: calismalar/gorsellestirme.md
       - Yöntem ve Türetilmiş Veri: metodoveri.md
       - Literatür Listesi: literatur.md
   - Veri Analizi ve Kodlar:
